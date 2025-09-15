@@ -1,0 +1,17 @@
+let resultado = document.getElementById('resultado');
+
+function agregar(valor) {
+  resultado.value += valor; 
+}
+
+function calcular() {
+  try {
+    resultado.value = eval(resultado.value); 
+  } catch {
+    alert('Operación inválida'); 
+  }
+}
+
+function borrar() {
+  resultado.value = ''; 
+}

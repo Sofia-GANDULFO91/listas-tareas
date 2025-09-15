@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio de Sofía</title>
+  <style>
+    
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1, h2, h3 {
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      padding: 15px;
+      background: #f9f9f9;
+      text-align: center;
+    }
+
+    .card a {
+      display: inline-block;
+      margin-top: 10px;
+      text-decoration: none;
+      color: white;
+      background-color: #007bff;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    .presentacion {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .presentacion img.foto {
+      width: 150px;
+      border-radius: 50%;
+    }
+
+    .contacto {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 10px;
+      background: #eee;
+    }
+
+    
+    .calculadora {
+      max-width: 220px;
+      margin: 10px auto;
+      border: 2px solid #ccc;
+      padding: 10px;
+      border-radius: 10px;
+      background: #f9f9f9;
+    }
+
+    #resultado {
+      width: 100%;
+      height: 40px;
+      font-size: 18px;
+      text-align: right;
+      margin-bottom: 10px;
+      padding-right: 5px;
+    }
+
+    .botones button {
+      width: 48px;
+      height: 40px;
+      margin: 2px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Presentación -->
+  <section class="presentacion">
+    <img src="img/foto.jpg" alt="Foto de Sofía" class="foto">
+    <h1>¡Hola! Soy Sofía</h1>
+    <p>Desarrolladora en formación.</p>
+  </section>
+
+  <!-- Proyectos -->
+  <h2>Proyectos</h2>
+  <div class="grid">
+
+    <article class="card">
+      <h3>📝 To-Do List</h3>
+      <p>App simple para agregar y borrar tareas (HTML, CSS, JS).</p>
+      <a href="https://github.com/Sofia-GANDULFO91/lista-tareas" target="_blank" rel="noopener">Ver repositorio</a>
+    </article>
+
+    <article class="card">
+      <h3>👩‍💻 Mi Presentación</h3>
+      <p>Tarjeta personal con foto y datos de contacto.</p>
+      <a href="https://sofia-gandulfo91.github.io/mi-presentacion/" target="_blank" rel="noopener">Ver sitio</a>
+    </article>
+
+    <article class="card">
+      <h3>➗ Calculadora</h3>
+      <p>Operaciones básicas con manejo de errores.</p>
+
+      <div class="calculadora">
+        <input type="text" id="resultado" readonly>
+
+        <div class="botones">
+          <button onclick="agregar('7')">7</button>
+          <button onclick="agregar('8')">8</button>
+          <button onclick="agregar('9')">9</button>
+          <button onclick="agregar('/')">/</button>
+
+          <button onclick="agregar('4')">4</button>
+          <button onclick="agregar('5')">5</button>
+          <button onclick="agregar('6')">6</button>
+          <button onclick="agregar('*')">*</button>
+
+          <button onclick="agregar('1')">1</button>
+          <button onclick="agregar('2')">2</button>
+          <button onclick="agregar('3')">3</button>
+          <button onclick="agregar('-')">-</button>
+
+          <button onclick="agregar('0')">0</button>
+          <button onclick="agregar('.')">.</button>
+          <button onclick="calcular()">=</button>
+          <button onclick="agregar('+')">+</button>
+
+          <button onclick="borrar()">C</button>
+        </div>
+      </div>
+
+    </article>
+
+  </div>
+
+  <!-- Contacto -->
+  <h2>Contacto</h2>
+  <div class="contacto">
+    <p>📧 Email: <a href="mailto:gandulfosofia24@gmail.com">gandulfosofia24@gmail.com</a></p>
+    <p>💼 LinkedIn: <a href="https://www.linkedin.com/in/sofia-gandulfo-6659a4354/" target="_blank">linkedin.com/in/sofia-gandulfo-6659a4354/</a></p>
+    <p>🐙 GitHub: <a href="https://github.com/Sofia-GANDULFO91" target="_blank">github.com/Sofia-GANDULFO91</a></p>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Sofía Mailen - Desarrolladora en formación</p>
+  </footer>
+
+  <!-- JavaScript de la calculadora -->
+  <script>
+    let resultado = document.getElementById('resultado');
+
+    function agregar(valor) {
+      resultado.value += valor;
+    }
+
+    function calcular() {
+      try {
+        resultado.value = eval(resultado.value);
+      } catch {
+        alert('Operación inválida');
+      }
+    }
+
+    function borrar() {
+      resultado.value = '';
+    }
+  </script>
+
+</body>
+</html>
